@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affrarudeen | Cybersecurity Trainer & Full-Stack Developer Portfolio</title>
+    <meta name="description" content="Official portfolio of Affrarudeen: Cybersecurity Trainer at Livewire, BCA graduate from TBML College. Expertise in Full Stack MERN development, Ethical Hacking, and AI.">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#cyber-nav" data-bs-offset="100">
+
+    <!-- Scanline overlay and grid canvas -->
+    <div class="scanline-overlay"></div>
+    <canvas id="cyber-canvas"></canvas>
+
+    <!-- 1. System Boot Loader Preloader -->
+    <div id="boot-loader">
+        <div id="boot-logs">
+            <!-- Simulated logs will be typed here -->
+        </div>
+        <span class="boot-cursor"></span>
+        <button id="skip-boot-btn" aria-label="Skip system boot sequences">Skip Boot</button>
+    </div>
+
+    <!-- 2. Cyber Dashboard Navbar -->
+    <nav id="cyber-nav" class="navbar navbar-expand-lg navbar-dark cyber-navbar sticky-top">
+        <div class="container-fluid px-md-5">
+            <a class="navbar-brand text-glow-cyan font-cyber" href="#hero">
+                <i class="fa-solid fa-shield-halved me-2"></i>SEC_OPS // AFFRARUDEEN
+            </a>
+            <button class="navbar-toggler border-cyan" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#hero">SYSTEM</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">DOSSIER</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">CAPABILITIES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#toolkit">TOOLKIT</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">REPOSITORIES</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#uplink">UPLINK</a></li>
+                </ul>
+                <div class="status-panel d-none d-lg-flex align-items-center">
+                    <span class="status-dot"></span>
+                    <span class="text-glow-green me-3">STATUS: SECURE</span>
+                    <span class="text-muted border-start border-secondary ps-3 me-3">PORT: 443</span>
+                    <span class="text-glow-cyan font-mono" id="current-ip">NODE: 182.74.88.92</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. Hero / Main Dashboard -->
+    <header id="hero" class="container py-5 mt-md-4">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="status-panel d-inline-flex align-items-center mb-3">
+                    <span class="text-glow-cyan"><i class="fa-solid fa-terminal me-2"></i>ACCESS LEVEL: ADMIN</span>
+                </div>
+                <h1 class="display-3 text-glow-cyan font-cyber glitch mb-3" data-text="AFFRARUDEEN">AFFRARUDEEN</h1>
+                <h2 class="h4 text-glow-green font-mono mb-4">
+                    &lt; CYBERSECURITY TRAINER @ LIVEWIRE &gt;
+                </h2>
+                <p class="lead text-muted mb-4 font-mono">
+                    Specializing in Full-Stack MERN development, Ethical Hacking, AI-driven security automation, and threat surface minimization. Providing enterprise-grade cybersecurity mentorship and development.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#toolkit" class="btn btn-cyber">
+                        <i class="fa-solid fa-screwdriver-wrench me-2"></i>Launch Tools
+                    </a>
+                    <button id="toggle-terminal-btn" class="btn btn-cyber green-theme" aria-label="Toggle command shell console">
+                        <i class="fa-solid fa-code me-2"></i>Interactive Shell
+                    </button>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <!-- Graphic HUD Status Panel -->
+                <div class="cyber-card corner-brackets">
+                    <div class="d-flex justify-content-between align-items-center border-bottom border-secondary pb-2 mb-3">
+                        <span class="text-glow-cyan font-cyber"><i class="fa-solid fa-network-wired me-2"></i>DIAGNOSTICS</span>
+                        <span class="badge bg-secondary font-mono">SEC-A</span>
+                    </div>
+                    <div class="font-mono text-muted mb-2">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>FIREWALL:</span> <span class="text-glow-green">ACTIVE</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>IDS/IPS ANALYZER:</span> <span class="text-glow-green">LISTENING</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>SANDBOX INTEGRITY:</span> <span class="text-glow-cyan">100%</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>AI HEURISTIC SCANNER:</span> <span class="text-glow-cyan">OPTIMAL</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>CURRENT TRACE LEVEL:</span> <span class="text-glow-amber">0% THREAT</span>
+                        </div>
+                    </div>
+                    <div class="hud-line my-3"></div>
+                    <div class="d-flex justify-content-around text-center">
+                        <div>
+                            <div class="h5 text-glow-green mb-0 font-cyber">98%</div>
+                            <small class="text-muted font-mono" style="font-size:0.75rem;">SEC SCORE</small>
+                        </div>
+                        <div class="border-start border-secondary"></div>
+                        <div>
+                            <div class="h5 text-glow-cyan mb-0 font-cyber">12+</div>
+                            <small class="text-muted font-mono" style="font-size:0.75rem;">PROJECTS</small>
+                        </div>
+                        <div class="border-start border-secondary"></div>
+                        <div>
+                            <div class="h5 text-glow-amber mb-0 font-cyber">150+</div>
+                            <small class="text-muted font-mono" style="font-size:0.75rem;">TRAINEES</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. Interactive Command Line Console (Shell) -->
+    <section class="container my-4" id="terminal-section" style="display: none;">
+        <div id="terminal-container" class="corner-brackets green-theme">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <span class="terminal-btn term-close" id="close-terminal"></span>
+                    <span class="terminal-btn term-min"></span>
+                    <span class="terminal-btn term-max"></span>
+                </div>
+                <div class="terminal-title text-glow-green font-cyber">AFFRARUDEEN_SHELL // v1.4.2</div>
+                <span class="text-glow-green font-mono text-end" style="font-size:0.75rem;">SECURE Uplink: Active</span>
+            </div>
+            <div class="terminal-body" id="terminal-screen">
+                <div class="boot-line text-glow-green">Welcome to Affrarudeen's Secure CLI console.</div>
+                <div class="boot-line text-muted">Type 'help' to view available operations, or 'scan' to analyze connection metrics.</div>
+            </div>
+            <div class="px-3 py-2 border-top border-green d-flex align-items-center bg-darker">
+                <span class="terminal-prompt font-mono">visitor@affrarudeen-portfolio:~$</span>
+                <input type="text" id="terminal-input" class="terminal-input font-mono" autofocus autocomplete="off" aria-label="Terminal CLI commands input">
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. About & Credentials Section (Dossier) -->
+    <section id="about" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-glow-cyan font-cyber glitch" data-text="SECURE_DOSSIER">SECURE_DOSSIER</h2>
+            <div class="hud-line"></div>
+        </div>
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6">
+                <div class="cyber-card h-100 corner-brackets">
+                    <h3 class="h4 text-glow-cyan font-cyber mb-4 border-bottom border-secondary pb-2">
+                        <i class="fa-solid fa-user-secret me-2"></i>IDENTITY & MISSION
+                    </h3>
+                    <p class="font-mono text-muted mb-3">
+                        <span class="text-glow-cyan">[NAME]</span> Affrarudeen<br>
+                        <span class="text-glow-cyan">[EDUCATION]</span> Bachelor of Computer Applications (BCA)<br>
+                        <span class="text-glow-cyan">[INSTITUTION]</span> TBML College, Porayar<br>
+                        <span class="text-glow-cyan">[CURRENT NODE]</span> Cybersecurity Trainer at Livewire
+                    </p>
+                    <p class="text-muted leading-relaxed">
+                        I am dedicated to mentoring aspiring security analysts and software developers. My training methodologies focus on hands-on exploration of network vulnerabilities, threat models, and secure coding practices.
+                    </p>
+                    <p class="text-muted">
+                        Simultaneously, I build full-stack web applications utilizing the MERN stack, with a strict emphasis on secure coding architecture to mitigate standard vulnerabilities listed in the OWASP Top 10.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="cyber-card h-100 green-theme corner-brackets">
+                    <h3 class="h4 text-glow-green font-cyber mb-4 border-bottom border-secondary pb-2">
+                        <i class="fa-solid fa-chalkboard-user me-2"></i>TRAINING CREDENTIALS
+                    </h3>
+                    <div class="hex-item green-theme">
+                        <h4 class="h6 text-glow-green font-cyber mb-1">Livewire Cybersecurity Trainer</h4>
+                        <p class="small text-muted mb-0">Delivering detailed courses on ethical hacking, pen-testing techniques, network configuration, and vulnerability audits to tech students and practitioners.</p>
+                    </div>
+                    <div class="hex-item green-theme">
+                        <h4 class="h6 text-glow-green font-cyber mb-1">Hands-on Security Labs</h4>
+                        <p class="small text-muted mb-0">Designing isolated capture-the-flag (CTF) challenges, network vulnerability simulations, and sandbox environments to safe-test exploits.</p>
+                    </div>
+                    <div class="hex-item green-theme">
+                        <h4 class="h6 text-glow-green font-cyber mb-1">MERN & Security Integration</h4>
+                        <p class="small text-muted mb-0">Bridging the gap between full stack node application development and hardening systems against API level exploits and injection vulnerabilities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Capabilities & Skills Section -->
+    <section id="skills" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-glow-cyan font-cyber glitch" data-text="CORE_CAPABILITIES">CORE_CAPABILITIES</h2>
+            <div class="hud-line"></div>
+        </div>
+        <div class="row g-4">
+            <!-- Cybersecurity & Ethical Hacking -->
+            <div class="col-lg-4">
+                <div class="cyber-card h-100 corner-brackets">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-shield-virus display-4 text-glow-cyan mb-3"></i>
+                        <h3 class="h5 font-cyber text-glow-cyan">Cyber & Ethical Hacking</h3>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Vulnerability Assessment</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Network Pen-Testing</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>OWASP Mitigations</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Wireshark & Packet Analysis</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Stack MERN Development -->
+            <div class="col-lg-4">
+                <div class="cyber-card h-100 green-theme corner-brackets">
+                    <div class="text-center mb-4">
+                        <i class="fa-brands fa-node-js display-4 text-glow-green mb-3"></i>
+                        <h3 class="h5 font-cyber text-glow-green">Full Stack MERN</h3>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Node.js / Express.js APIs</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress green-theme" data-progress="92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>React.js Frontend</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress green-theme" data-progress="88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>MongoDB Security Schema</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress green-theme" data-progress="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>JWT & OAuth Hardening</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress green-theme" data-progress="90%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Artificial Intelligence & Hacking Automation -->
+            <div class="col-lg-4">
+                <div class="cyber-card h-100 corner-brackets">
+                    <div class="text-center mb-4">
+                        <i class="fa-solid fa-brain display-4 text-glow-cyan mb-3"></i>
+                        <h3 class="h5 font-cyber text-glow-cyan">AI & Threat Detection</h3>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Heuristic Threat Defense</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Anomaly Detection Algorithms</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>Python Scripting Automation</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar-wrapper">
+                        <div class="skill-header">
+                            <span>ML Spam & Phishing Detection</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" data-progress="78%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Interactive Security Toolkit Widgets -->
+    <section id="toolkit" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-glow-cyan font-cyber glitch" data-text="SECURITY_TOOLKIT">SECURITY_TOOLKIT</h2>
+            <div class="hud-line"></div>
+        </div>
+        <div class="row g-4">
+            <!-- Password Strength Auditor Widget -->
+            <div class="col-lg-6">
+                <div class="cyber-card h-100 corner-brackets">
+                    <h3 class="h5 font-cyber text-glow-cyan border-bottom border-secondary pb-2 mb-3">
+                        <i class="fa-solid fa-key me-2"></i>Tool A: Entropy & Password Auditor
+                    </h3>
+                    <p class="text-muted small">Input a string to test entropy score and estimated brute-force decrypt time.</p>
+                    
+                    <div class="mb-3">
+                        <label for="password-input" class="form-label font-mono text-glow-cyan">TEST STRING / PASSKEY:</label>
+                        <div class="position-relative">
+                            <input type="password" id="password-input" class="form-control audit-input" placeholder="Type key here..." autocomplete="off">
+                            <button class="btn btn-outline-cyan font-mono border-0 position-absolute end-0 top-50 translate-middle-y px-3 text-glow-cyan" type="button" id="toggle-password-visibility" aria-label="Toggle password visibility">
+                                <i class="fa-solid fa-eye-slash" id="toggle-password-icon"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength-meter">
+                            <div id="strength-bar" class="password-strength-bar"></div>
+                        </div>
+                    </div>
+
+                    <div id="strength-results" class="font-mono text-muted d-none">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>SECURITY LEVEL:</span>
+                            <span id="strength-level-txt" class="fw-bold">WEAK</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>ENTROPY SCORE:</span>
+                            <span id="entropy-score-txt" class="text-glow-cyan">0 bits</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>TIME TO CRACK:</span>
+                            <span id="crack-time-txt" class="text-glow-amber">&lt; 1 second</span>
+                        </div>
+                        <div class="mt-2 border-top border-secondary pt-2">
+                            <small class="text-glow-green" id="recom-txt">Recommendation: Use 12+ chars with numbers & special symbols.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vulnerability Scanner Widget -->
+            <div class="col-lg-6">
+                <div class="cyber-card h-100 green-theme corner-brackets">
+                    <h3 class="h5 font-cyber text-glow-green border-bottom border-secondary pb-2 mb-3">
+                        <i class="fa-solid fa-user-shield me-2"></i>Tool B: IP / Domain Penetration Probe
+                    </h3>
+                    <p class="text-muted small">Input a domain or IP for a simulated network penetration vulnerability scan.</p>
+                    
+                    <div class="input-group mb-3">
+                        <span class="input-group-text audit-input text-glow-green border-end-0">TARGET://</span>
+                        <input type="text" id="scan-domain-input" class="form-control audit-input border-start-0" placeholder="e.g., scanme.nmap.org" aria-label="Penetration test target domain or IP">
+                        <button id="start-scan-btn" class="btn btn-cyber green-theme" type="button">EXECUTE</button>
+                    </div>
+
+                    <div class="scanner-box" id="scanner-output">
+                        <div class="boot-line text-muted">// Penetration simulation offline. Enter target and execute probe...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Projects Section (Repositories) -->
+    <section id="projects" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-glow-cyan font-cyber glitch" data-text="CLASSIFIED_REPOS">CLASSIFIED_REPOS</h2>
+            <div class="hud-line"></div>
+        </div>
+        <div class="row g-4">
+            <!-- Project 1: MERN Pen-Testing Sandbox -->
+            <div class="col-md-6 col-lg-4">
+                <div class="cyber-card project-card corner-brackets">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="project-tag">CYBER // MERN</span>
+                            <span class="text-muted font-mono" style="font-size:0.75rem;">DECRYPTED</span>
+                        </div>
+                        <h3 class="h5 font-cyber text-glow-cyan mb-2">Security Lab Manager</h3>
+                        <p class="text-muted small">MERN full-stack console to build, configure, and teardown containerized Docker pen-testing labs on the fly. Includes API integration controls.</p>
+                    </div>
+                    <button class="btn btn-cyber mt-3 w-100" data-bs-toggle="modal" data-bs-target="#projectModal1" aria-label="Decrypt Security Lab Manager project files">DECRYPT FILE</button>
+                </div>
+            </div>
+
+            <!-- Project 2: AI-Powered NIDS Tracker -->
+            <div class="col-md-6 col-lg-4">
+                <div class="cyber-card project-card green-theme corner-brackets">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="project-tag">AI // PYTHON</span>
+                            <span class="text-muted font-mono" style="font-size:0.75rem;">DECRYPTED</span>
+                        </div>
+                        <h3 class="h5 font-cyber text-glow-green mb-2">AI-NIDS Threat Tracker</h3>
+                        <p class="text-muted small">Intrusion detection dashboard utilizing ML neural networks. Inspects raw PCAP data packets, logs anomalies, and sends auto block requests.</p>
+                    </div>
+                    <button class="btn btn-cyber green-theme mt-3 w-100" data-bs-toggle="modal" data-bs-target="#projectModal2" aria-label="Decrypt AI-NIDS Threat Tracker project files">DECRYPT FILE</button>
+                </div>
+            </div>
+
+            <!-- Project 3: JWT Security Hardener -->
+            <div class="col-md-6 col-lg-4">
+                <div class="cyber-card project-card corner-brackets">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="project-tag">JS // SECURITY</span>
+                            <span class="text-muted font-mono" style="font-size:0.75rem;">DECRYPTED</span>
+                        </div>
+                        <h3 class="h5 font-cyber text-glow-cyan mb-2">JWT Hardening Engine</h3>
+                        <p class="text-muted small">NPM utility library developed to test signature validity, session expiration, side-channel attacks, and cryptographic storage standards.</p>
+                    </div>
+                    <button class="btn btn-cyber mt-3 w-100" data-bs-toggle="modal" data-bs-target="#projectModal3" aria-label="Decrypt JWT Hardening Engine project files">DECRYPT FILE</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modals for Projects Details -->
+    <!-- Modal 1 -->
+    <div class="modal fade cyber-modal" id="projectModal1" tabindex="-1" aria-labelledby="projectModal1Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content corner-brackets">
+                <div class="modal-header">
+                    <h5 class="modal-title font-cyber text-glow-cyan" id="projectModal1Label">// DECRYPTED: Security Lab Manager</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body font-mono text-muted">
+                    <p class="text-glow-cyan mb-1">SYSTEM CONFIGURATION SPECIFICATION:</p>
+                    <ul>
+                        <li><span class="text-glow-cyan">Technology:</span> MongoDB, Express.js, React.js, Node.js, Docker API</li>
+                        <li><span class="text-glow-cyan">Objective:</span> Launch virtual container instances mimicking vulnerable ports for educational testing.</li>
+                        <li><span class="text-glow-cyan">Security Hardening:</span> CORS sanitization, strict JWT rate limiters, sandboxed network routing interfaces.</li>
+                    </ul>
+                    <p>Designed this web platform to help students set up testing targets instantly. Integrating node child processes safely with container setups, ensuring that users can only interact with target sandboxes.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cyber" data-bs-dismiss="modal">Close Uplink</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2 -->
+    <div class="modal fade cyber-modal" id="projectModal2" tabindex="-1" aria-labelledby="projectModal2Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content corner-brackets green-theme">
+                <div class="modal-header">
+                    <h5 class="modal-title font-cyber text-glow-green" id="projectModal2Label">// DECRYPTED: AI-NIDS Threat Tracker</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body font-mono text-muted">
+                    <p class="text-glow-green mb-1">SYSTEM CONFIGURATION SPECIFICATION:</p>
+                    <ul>
+                        <li><span class="text-glow-green">Technology:</span> Python, TensorFlow, Scikit-learn, Wireshark Libs, Node API</li>
+                        <li><span class="text-glow-green">Objective:</span> Real-time network packet analysis identifying suspicious anomalies (e.g. ARP poisoning, SYN flood).</li>
+                        <li><span class="text-glow-green">Security Hardening:</span> Threat signature hash hashing, isolated analytics nodes.</li>
+                    </ul>
+                    <p>Developed to automate basic SOC operations. The neural network reviews telemetry patterns, flagging requests with higher than 92% anomaly rates and executing active firewall rules.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cyber green-theme" data-bs-dismiss="modal">Close Uplink</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3 -->
+    <div class="modal fade cyber-modal" id="projectModal3" tabindex="-1" aria-labelledby="projectModal3Label" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content corner-brackets">
+                <div class="modal-header">
+                    <h5 class="modal-title font-cyber text-glow-cyan" id="projectModal3Label">// DECRYPTED: JWT Hardening Engine</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body font-mono text-muted">
+                    <p class="text-glow-cyan mb-1">SYSTEM CONFIGURATION SPECIFICATION:</p>
+                    <ul>
+                        <li><span class="text-glow-cyan">Technology:</span> JavaScript, Cryptography API, Express Middleware</li>
+                        <li><span class="text-glow-cyan">Objective:</span> Middleware targeting Node backends to test tokens for key weaknesses.</li>
+                        <li><span class="text-glow-cyan">Security Hardening:</span> Disallowing "none" algorithms, HMAC-SHA256 signature audits, cookie token hardening (HTTP-only, Secure).</li>
+                    </ul>
+                    <p>Created to audit standard token structures in MERN apps. Prevents common authorization bypass attacks by checking validation profiles automatically on boot-up.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cyber" data-bs-dismiss="modal">Close Uplink</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 9. Secure Uplink (Contact Channel) -->
+    <section id="uplink" class="container py-5 my-5">
+        <div class="text-center mb-5">
+            <h2 class="display-5 text-glow-cyan font-cyber glitch" data-text="SECURE_UPLINK">SECURE_UPLINK</h2>
+            <div class="hud-line"></div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="cyber-card corner-brackets uplink-form">
+                    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom border-secondary pb-2">
+                        <span class="text-glow-cyan font-cyber"><i class="fa-solid fa-key me-2"></i>ESTABLISH COMMUNICATION CHANNEL</span>
+                        <span class="badge bg-danger text-glow-red font-mono" id="encryption-status">READY: UNENCRYPTED</span>
+                    </div>
+
+                    <form id="contact-form" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="input-name" class="form-label font-mono text-glow-cyan">NAME/OPERATOR ID:</label>
+                            <input type="text" class="form-control audit-input" id="input-name" required placeholder="IDENTIFY YOURSELF" aria-label="Name or Operator ID">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="input-email" class="form-label font-mono text-glow-cyan">SECURE UPLINK EMAIL:</label>
+                            <input type="email" class="form-control audit-input" id="input-email" required placeholder="OPERATOR@NODE.COM" aria-label="Email address">
+                        </div>
+                        <div class="col-12">
+                            <label for="input-priority" class="form-label font-mono text-glow-cyan">TRANSMISSION THREAT PRIORITY:</label>
+                            <select id="input-priority" class="form-select audit-input" aria-label="Transmission Priority Level">
+                                <option value="INFO" selected>INFO - Inquiries / Chat</option>
+                                <option value="LOW">LOW - Freelance Project Queries</option>
+                                <option value="MEDIUM">MEDIUM - Professional Opportunities</option>
+                                <option value="HIGH">HIGH - Security Vulnerability Disclosures</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label for="input-msg" class="form-label font-mono text-glow-cyan">ENCRYPTED MESSAGE CONTENT:</label>
+                            <textarea class="form-control audit-input" id="input-msg" rows="4" required placeholder="ENTER TRANSMISSION DATA..." aria-label="Message contents"></textarea>
+                        </div>
+                        <div class="col-12 d-flex justify-content-between align-items-center mt-4">
+                            <div class="form-check text-muted font-mono" style="font-size:0.8rem;">
+                                <input class="form-check-input audit-input mt-1" type="checkbox" id="encrypt-toggle" checked aria-label="Verify encryption tunnel check">
+                                <label class="form-check-label text-glow-green" for="encrypt-toggle">
+                                    AES-256 Tunnel Encryption active
+                                </label>
+                            </div>
+                            <button type="submit" id="submit-uplink-btn" class="btn btn-cyber">
+                                <i class="fa-solid fa-satellite-dish me-2"></i>Send Packet
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Mock Encryption Uplink Progress Screen -->
+                    <div id="upload-overlay" class="position-absolute top-0 start-0 w-100 h-100 bg-darker d-none flex-column justify-content-center align-items-center" style="opacity: 0.95; z-index: 10;">
+                        <div class="text-center font-mono w-75">
+                            <p class="text-glow-green mb-2" id="encryption-log-1">&gt; Initializing encryption keys...</p>
+                            <p class="text-glow-cyan mb-2 d-none" id="encryption-log-2">&gt; Encrypting package body with AES-256...</p>
+                            <p class="text-glow-amber mb-3 d-none" id="encryption-log-3">&gt; Dispatching data packet to secure server node...</p>
+                            
+                            <div class="progress" style="height: 6px; background-color: #0f1c3f;">
+                                <div id="upload-progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                            <p class="text-muted mt-2" style="font-size: 0.85rem;" id="progress-percent-txt">0% Encrypted</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="cyber-footer text-center">
+        <div class="container">
+            <p class="mb-1 text-glow-cyan font-cyber" style="font-size: 0.85rem;">SECURE COMMUNICATIONS TERMINAL // AFFRARUDEEN</p>
+            <p class="mb-0 text-muted" style="font-size: 0.75rem;">
+                Powered by HTML, CSS, JavaScript, Bootstrap, & jQuery. Diagnostics active: SECURE. 
+                &copy; 2026. All operations sandbox contained.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <!-- Bootstrap Bundle with Popper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core Application Interactions -->
+    <script src="js/app.js"></script>
+    <!-- Command Shell Scripts -->
+    <script src="js/terminal.js"></script>
+</body>
+</html>
